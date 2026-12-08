@@ -28,6 +28,10 @@ MAX_CHARS = 280
 
 def main() -> None:
     line = ENTRY.strip()
+    # One line only: an embedded newline would break the single-line gate
+    # even if the character count still fit.
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
     # The gate counts the whole file: line plus its trailing newline.
     text = line + "\n"
     if not 1 <= len(text) <= MAX_CHARS:
